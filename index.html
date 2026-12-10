@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter break countdown</title>
+<meta name="claude:search" content="A full-screen animated countdown to winter break for a classroom display. Big live timer in days, hours, minutes and seconds over a gray winter night scene with falling snow, pine-covered hills and a cabin with a glowing window. Also shows school days left and rotating winter fun facts. Like a holiday countdown clock or snow day timer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, calm, readable from the back row
+   IDEA: a frosted window looking out on a snowy night, the clock painted on the glass
+   PICTURE: layered gray pine hills, a lit cabin, falling snow at three depths
+   COLOUR and TYPE: slate grays, snow white, one warm window glow; Fredoka
+   LAYOUT: one full screen, title top, giant timer centre, scene along the bottom */
+:root{color-scheme:dark;--sky1:#23272e;--sky2:#3d434c;--ink:#f3f5f7;--soft:#b9c0c8;--glow:#f2c879;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font-family:Fredoka,system-ui,sans-serif;overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 70%,#555c66 100%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#snowBack,#snowFront{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snowBack{z-index:1}#snowFront{z-index:5}
+.scene{position:fixed;left:0;right:0;bottom:0;height:38vh;z-index:2}
+.scene svg{width:100%;height:100%;display:block}
+.moon{position:fixed;top:7vh;right:8vw;width:9vh;height:9vh;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fbfcfd,#d9dee3 60%,#c3c9d0);box-shadow:0 0 60px 18px rgba(230,236,242,.16);z-index:0}
+.smoke{animation:drift 6s ease-in-out infinite}
+.smoke:nth-child(2){animation-delay:2s}.smoke:nth-child(3){animation-delay:4s}
+@keyframes drift{0%{opacity:0;transform:translate(0,0) scale(.6)}30%{opacity:.5}100%{opacity:0;transform:translate(26px,-70px) scale(1.6)}}
+.win{animation:flicker 4s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:1}45%{opacity:.86}50%{opacity:.95}}
+</style>
+<div class="moon"></div>
+<canvas id="snowBack"></canvas>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <g id="pine"><path d="M0 0 L-22 38 L-10 38 L-30 72 L-14 72 L-38 110 L38 110 L14 72 L30 72 L10 38 L22 38 Z"/><rect x="-5" y="110" width="10" height="14"/></g>
+    <g id="pineSnow"><path d="M0 0 L-12 22 L-4 18 L0 24 L4 18 L12 22 Z M-24 44 L-12 40 L0 46 L12 40 L24 44 L20 38 L-20 38Z M-30 80 L-14 74 L0 82 L14 74 L30 80 L28 72 L-28 72Z" fill="#e9edf1"/></g>
+    <radialGradient id="glow"><stop offset="0" stop-color="#f2c879" stop-opacity=".55"/><stop offset="1" stop-color="#f2c879" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- far hills -->
+  <path d="M0 230 Q200 150 420 200 T860 180 T1300 190 T1600 170 V400 H0Z" fill="#59606a"/>
+  <g fill="#4b525c">
+    <use href="#pine" transform="translate(120 150) scale(.7)"/><use href="#pine" transform="translate(180 165) scale(.55)"/>
+    <use href="#pine" transform="translate(560 140) scale(.7)"/><use href="#pine" transform="translate(620 155) scale(.5)"/>
+    <use href="#pine" transform="translate(1010 135) scale(.75)"/><use href="#pine" transform="translate(1080 150) scale(.55)"/>
+    <use href="#pine" transform="translate(1460 120) scale(.7)"/><use href="#pine" transform="translate(1520 140) scale(.55)"/>
+  </g>
+  <!-- mid hills -->
+  <path d="M0 290 Q260 220 520 270 T1040 250 T1600 260 V400 H0Z" fill="#8a929c"/>
+  <g fill="#3a4049">
+    <use href="#pine" transform="translate(70 200)"/><use href="#pine" transform="translate(140 225) scale(.8)"/>
+    <use href="#pine" transform="translate(420 205) scale(.9)"/>
+    <use href="#pine" transform="translate(1180 195)"/><use href="#pine" transform="translate(1250 215) scale(.8)"/>
+    <use href="#pine" transform="translate(1540 200) scale(.9)"/>
+  </g>
+  <g>
+    <use href="#pineSnow" transform="translate(70 200)"/><use href="#pineSnow" transform="translate(140 225) scale(.8)"/>
+    <use href="#pineSnow" transform="translate(420 205) scale(.9)"/>
+    <use href="#pineSnow" transform="translate(1180 195)"/><use href="#pineSnow" transform="translate(1250 215) scale(.8)"/>
+    <use href="#pineSnow" transform="translate(1540 200) scale(.9)"/>
+  </g>
+  <!-- cabin -->
+  <g transform="translate(760 205)">
+    <ellipse cx="60" cy="70" rx="140" ry="60" fill="url(#glow)"/>
+    <g fill="#c9ced4"><circle class="smoke" cx="98" cy="-12" r="9"/><circle class="smoke" cx="98" cy="-12" r="9"/><circle class="smoke" cx="98" cy="-12" r="9"/></g>
+    <rect x="90" y="-6" width="16" height="30" fill="#2f343b"/>
+    <rect x="0" y="40" width="120" height="70" fill="#3a4049"/>
+    <path d="M-14 44 L60 -4 L134 44Z" fill="#2c3138"/>
+    <path d="M-16 46 L60 -6 L136 46 L128 46 L60 2 L-8 46Z" fill="#eef1f4"/>
+    <rect class="win" x="18" y="58" width="28" height="26" fill="#f2c879"/><rect class="win" x="74" y="58" width="28" height="26" fill="#f2c879"/>
+    <path d="M32 58V84M18 71H46M88 58V84M74 71H102" stroke="#3a4049" stroke-width="3"/>
+    <rect x="50" y="80" width="20" height="30" fill="#2a2e34"/>
+  </g>
+  <!-- front snow bank -->
+  <path d="M0 340 Q300 300 640 330 T1240 320 T1600 330 V400 H0Z" fill="#dfe4e9"/>
+  <path d="M0 360 Q400 335 800 355 T1600 350 V400 H0Z" fill="#f1f4f6"/>
+  <g fill="#30353d">
+    <use href="#pine" transform="translate(300 250) scale(1.05)"/><use href="#pine" transform="translate(1400 245) scale(1.1)"/>
+  </g>
+  <g><use href="#pineSnow" transform="translate(300 250) scale(1.05)"/><use href="#pineSnow" transform="translate(1400 245) scale(1.1)"/></g>
+</svg>
+</div>
+
+<style>
+main{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;padding:6vh 4vw 0;text-align:center}
+h1{margin:0;font-weight:700;font-size:clamp(28px,5.6vw,96px);line-height:1.05;letter-spacing:.01em;text-shadow:0 4px 24px rgba(0,0,0,.35);text-wrap:balance}
+.sub{margin:1.2vh 0 0;font-size:clamp(15px,1.7vw,30px);color:var(--soft);font-weight:500}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,28px);margin-top:4.5vh;width:min(1300px,92vw)}
+.unit{background:var(--card);border:2px solid var(--line);border-radius:clamp(14px,1.6vw,28px);padding:2.2vh 0 1.6vh;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.2);position:relative;overflow:hidden}
+.unit::before{content:"";position:absolute;left:8%;right:8%;top:-6px;height:14px;background:#fff;border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.92}
+.num{display:block;font-weight:700;font-size:clamp(40px,10vw,190px);line-height:1;font-variant-numeric:tabular-nums}
+.num.tick{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:translateY(-8%) scale(1.04);opacity:.6}100%{transform:none;opacity:1}}
+.lab{display:block;margin-top:.6vh;font-size:clamp(13px,1.7vw,30px);color:var(--soft);font-weight:600}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1.4vw,24px);margin-top:3.2vh}
+.pill{background:rgba(20,23,28,.45);border:1px solid var(--line);border-radius:999px;padding:.9vh 1.6vw;font-size:clamp(14px,1.6vw,28px);font-weight:600;white-space:nowrap}
+.pill b{color:var(--glow);font-weight:700}
+.fact{margin-top:2.6vh;max-width:min(1100px,90vw);min-height:3.4em;font-size:clamp(14px,1.55vw,28px);line-height:1.35;color:var(--ink);background:rgba(20,23,28,.4);border-radius:16px;padding:1.2vh 2vw;transition:opacity .6s}
+.fact span{color:var(--soft);font-weight:600;margin-right:.4em}
+.done h1{font-size:clamp(36px,8vw,150px)}
+.fs{position:fixed;z-index:6;right:14px;bottom:14px;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(20,23,28,.5);color:var(--ink);font:600 15px Fredoka,sans-serif;padding:0 14px;cursor:pointer;opacity:.35;transition:opacity .3s}
+.fs:hover,.fs:focus-visible{opacity:1;outline:2px solid var(--glow)}
+@media(max-width:600px){.clock{grid-template-columns:repeat(2,minmax(0,1fr))}.scene{height:28vh}}
+</style>
+<main id="main">
+  <h1 id="title">Winter break is coming!</h1>
+  <p class="sub" id="sub">Last bell: Wednesday, December 23 at 3:30 PM</p>
+  <div class="clock" id="clock">
+    <div class="unit"><span class="num" id="d">0</span><span class="lab">days</span></div>
+    <div class="unit"><span class="num" id="h">00</span><span class="lab">hours</span></div>
+    <div class="unit"><span class="num" id="m">00</span><span class="lab">minutes</span></div>
+    <div class="unit"><span class="num" id="s">00</span><span class="lab">seconds</span></div>
+  </div>
+  <div class="row" id="row">
+    <div class="pill"><b id="sd">0</b> <span id="sdl">school days to go</span></div>
+    <div class="pill"><b id="sl">0</b> sleeps until break</div>
+  </div>
+  <p class="fact" id="fact"><span>Did you know?</span><em id="factText"></em></p>
+</main>
+<canvas id="snowFront"></canvas>
+<button class="fs" id="fs" type="button">Full screen</button>
+
+<script>
+{
+const TARGET = new Date(2026, 11, 23, 15, 30, 0); // Dec 23, 2026, 3:30 PM local
+const FACTS = [
+  "No two snowflakes are exactly alike, but almost all of them have six sides.",
+  "A single snowflake can fall at about 1 to 6 feet per second. Slow and steady!",
+  "Snow looks white, but each ice crystal is actually clear. It reflects all colors of light.",
+  "The largest snowflakes ever reported were 15 inches wide, in Montana in 1887.",
+  "December 21 is the winter solstice: the shortest day and longest night of the year.",
+  "Fresh snow is about 90 to 95% trapped air, which is why it muffles sound.",
+  "Polar bears have black skin under their fur to soak up heat from the sun.",
+  "Some frogs freeze nearly solid in winter and thaw out alive in spring.",
+  "Pittsburgh averages around 40 inches of snow every winter.",
+  "Chickadees can lower their body temperature at night to save energy on cold nights.",
+  "Snow can be blue! Deep snow absorbs red light, so holes and drifts glow blue.",
+  "Earth is actually closest to the sun in early January, during our winter.",
+  "Reindeer eyes change from gold in summer to blue in winter to see in the dark.",
+  "It takes about one hour for a snowflake to fall from the cloud to the ground."
+];
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,'0');
+const last = {};
+function set(id, val){
+  if (last[id] === val) return;
+  last[id] = val; const el = $(id);
+  el.textContent = val; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+}
+function schoolDaysLeft(now){
+  // counts weekdays from today through Dec 23; today counts until 3:30 PM
+  let n = 0; const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const end = new Date(2026, 11, 23);
+  while (d <= end){
+    const wd = d.getDay();
+    if (wd > 0 && wd < 6){
+      const isToday = d.toDateString() === now.toDateString();
+      if (!isToday || now.getHours()*60 + now.getMinutes() < 15*60+30) n++;
+    }
+    d.setDate(d.getDate()+1);
+  }
+  return n;
+}
+function sleeps(now){
+  const a = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const b = new Date(2026, 11, 23);
+  return Math.max(0, Math.round((b - a) / 864e5));
+}
+let finished = false;
+function tick(){
+  const now = new Date(); let diff = TARGET - now;
+  if (diff <= 0){
+    if (!finished){
+      finished = true; document.body.classList.add('done');
+      $('title').textContent = 'Happy Winter Break!';
+      $('sub').textContent = 'Rest up, stay warm, and see you in January.';
+      $('clock').style.display = 'none'; $('row').style.display = 'none';
+      snowRate = 2.2;
+    }
+    return;
+  }
+  const s = Math.floor(diff/1000);
+  set('d', String(Math.floor(s/86400)));
+  set('h', pad(Math.floor(s%86400/3600)));
+  set('m', pad(Math.floor(s%3600/60)));
+  set('s', pad(s%60));
+  const sd = schoolDaysLeft(now);
+  $('sd').textContent = sd;
+  $('sdl').textContent = sd === 1 ? 'school day to go. This is it!' : 'school days to go';
+  const sl = sleeps(now);
+  $('sl').textContent = sl;
+  $('sl').parentNode.lastChild.textContent = sl === 1 ? ' sleep until break' : ' sleeps until break';
+  if (sl === 0) $('sl').parentNode.style.display = 'none';
+}
+let fi = Math.floor(Math.random()*FACTS.length);
+function nextFact(){
+  const f = $('fact'); f.style.opacity = 0;
+  setTimeout(() => { $('factText').textContent = FACTS[fi % FACTS.length]; fi++; f.style.opacity = 1; }, 600);
+}
+$('factText').textContent = FACTS[fi++ % FACTS.length];
+setInterval(nextFact, 15000);
+tick(); setInterval(tick, 250);
+
+// Snow: back layer is small and slow, front layer is big and soft
+let snowRate = 1;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function makeSnow(canvas, count, rMin, rMax, speed, alpha){
+  const ctx = canvas.getContext('2d'); let W, H, dpr; const flakes = [];
+  function size(){ dpr = Math.min(window.devicePixelRatio||1, 2); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W*dpr; canvas.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  const ro = new ResizeObserver(size); ro.observe(canvas); size();
+  for (let i=0;i<count;i++) flakes.push({x:Math.random()*W, y:Math.random()*H, r:rMin+Math.random()*(rMax-rMin), p:Math.random()*Math.PI*2, v:.5+Math.random()});
+  return t => {
+    ctx.clearRect(0,0,W,H);
+    const wind = Math.sin(t/7000)*.6;
+    ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+    for (const f of flakes){
+      f.y += speed*f.v*f.r*.35*snowRate; f.p += .01;
+      f.x += Math.sin(f.p)*.4 + wind;
+      if (f.y > H + 10){ f.y = -10; f.x = Math.random()*W; }
+      if (f.x > W + 10) f.x = -10; if (f.x < -10) f.x = W + 10;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); ctx.fill();
+    }
+  };
+}
+const back = makeSnow($('snowBack'), 170, .8, 2.2, 1, .7);
+const front = makeSnow($('snowFront'), 45, 2.5, 5, 1.1, .85);
+function loop(t){ back(t); front(t); if (!reduce) requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+
+$('fs').addEventListener('click', () => {
+  try {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(()=>{});
+  } catch(e){}
+});
+}
+</script>
+</body>
+</html>
