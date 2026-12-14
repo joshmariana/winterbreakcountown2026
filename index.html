@@ -27,14 +27,12 @@ body{margin:0;color:var(--ink);font-family:Fredoka,system-ui,sans-serif;overflow
 #snowBack{z-index:1}#snowFront{z-index:5}
 .scene{position:fixed;left:0;right:0;bottom:0;height:38vh;z-index:2}
 .scene svg{width:100%;height:100%;display:block}
-.moon{position:fixed;top:7vh;right:8vw;width:9vh;height:9vh;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fbfcfd,#d9dee3 60%,#c3c9d0);box-shadow:0 0 60px 18px rgba(230,236,242,.16);z-index:0}
 .smoke{animation:drift 6s ease-in-out infinite}
 .smoke:nth-child(2){animation-delay:2s}.smoke:nth-child(3){animation-delay:4s}
 @keyframes drift{0%{opacity:0;transform:translate(0,0) scale(.6)}30%{opacity:.5}100%{opacity:0;transform:translate(26px,-70px) scale(1.6)}}
 .win{animation:flicker 4s ease-in-out infinite}
 @keyframes flicker{0%,100%{opacity:1}45%{opacity:.86}50%{opacity:.95}}
 </style>
-<div class="moon"></div>
 <canvas id="snowBack"></canvas>
 <div class="scene" aria-hidden="true">
 <svg viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice">
